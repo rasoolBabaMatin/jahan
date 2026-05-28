@@ -1,0 +1,2347 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#090b12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>جهانک — Genesis Pocket</title>
+  <style>
+    :root {
+      --bg: #070912;
+      --panel: rgba(17, 21, 34, 0.92);
+      --panel2: rgba(28, 34, 54, 0.94);
+      --text: #f5f7ff;
+      --muted: #aeb8d6;
+      --line: rgba(255,255,255,0.12);
+      --good: #8ef0a5;
+      --warn: #ffd166;
+      --bad: #ff6b6b;
+      --god: #a78bfa;
+      --blue: #7dd3fc;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --app-height: 100dvh;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    body {
+      min-height: 100svh;
+      min-height: 100dvh;
+    }
+
+    #app {
+      position: fixed;
+      inset: 0;
+      height: var(--app-height);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding-top: var(--safe-top);
+      padding-bottom: var(--safe-bottom);
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+      background:
+        radial-gradient(circle at 20% 0%, rgba(91, 63, 255, 0.18), transparent 34%),
+        radial-gradient(circle at 90% 18%, rgba(0, 213, 255, 0.10), transparent 32%),
+        linear-gradient(180deg, #090b16 0%, #05070d 100%);
+    }
+
+    .topbar {
+      padding: 10px 12px 8px;
+      display: grid;
+      gap: 8px;
+      background: linear-gradient(180deg, rgba(6,8,14,0.96), rgba(6,8,14,0.74));
+      border-bottom: 1px solid var(--line);
+      z-index: 3;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 36px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand .orb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff 0 9%, #9df 10% 28%, #69f 30% 52%, #121827 56%);
+      box-shadow: 0 0 18px rgba(124, 211, 252, .45);
+      flex: 0 0 auto;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(20px, 5.4vw, 25px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-actions {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      flex: 0 0 auto;
+    }
+
+    .pill-btn, .icon-btn {
+      border: 1px solid var(--line);
+      color: var(--text);
+      background: rgba(255,255,255,.07);
+      border-radius: 999px;
+      min-height: 38px;
+      padding: 0 13px;
+      font-size: 16px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      touch-action: manipulation;
+    }
+
+    .icon-btn { width: 42px; padding: 0; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.055);
+      border-radius: 15px;
+      padding: 6px 7px 7px;
+      min-height: 45px;
+      overflow: hidden;
+    }
+
+    .stat b {
+      display: block;
+      font-size: clamp(16px, 4vw, 19px);
+      line-height: 1.05;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .world-shell {
+      position: relative;
+      min-height: 0;
+      overflow: hidden;
+      padding: 8px 10px;
+      display: grid;
+    }
+
+    .canvas-card {
+      position: relative;
+      min-height: 0;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: #0b1020;
+      box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,0.035),
+        0 18px 50px rgba(0,0,0,0.35);
+    }
+
+    #world {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      background: #09101a;
+    }
+
+    .toast {
+      position: absolute;
+      right: 12px;
+      left: 12px;
+      top: 12px;
+      min-height: 46px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(5, 7, 13, .76);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 18px;
+      padding: 9px 12px;
+      font-size: clamp(16px, 4.4vw, 19px);
+      line-height: 1.35;
+      font-weight: 850;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      opacity: .98;
+      transform: translateZ(0);
+      z-index: 2;
+    }
+
+    .toast small {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      margin-inline-start: auto;
+      white-space: nowrap;
+    }
+
+    .inspect {
+      position: absolute;
+      right: 12px;
+      left: 12px;
+      bottom: 12px;
+      border: 1px solid rgba(255,255,255,0.17);
+      background: rgba(13, 18, 30, .88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 10px 12px;
+      font-size: 16px;
+      line-height: 1.5;
+      z-index: 2;
+      display: none;
+    }
+
+    .inspect.show { display: block; }
+    .inspect b { font-size: 18px; }
+    .inspect .muted { color: var(--muted); font-size: 14px; }
+
+    .toolbox {
+      padding: 8px 10px calc(10px + var(--safe-bottom));
+      background: linear-gradient(0deg, rgba(6,8,14,0.98), rgba(6,8,14,0.82));
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 8px;
+      z-index: 3;
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .tool {
+      min-height: 62px;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 19px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.055));
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: 2px;
+      font-weight: 950;
+      font-size: clamp(15px, 4.1vw, 18px);
+      line-height: 1.05;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+      touch-action: manipulation;
+    }
+
+    .tool .emoji {
+      font-size: clamp(21px, 5.4vw, 27px);
+      line-height: 1;
+    }
+
+    .tool .label {
+      white-space: nowrap;
+    }
+
+    .tool.active {
+      border-color: rgba(167,139,250,.95);
+      background: linear-gradient(180deg, rgba(167,139,250,0.33), rgba(99,102,241,0.16));
+      box-shadow: 0 0 0 3px rgba(167,139,250,0.16), inset 0 1px 0 rgba(255,255,255,0.12);
+    }
+
+    .tool.danger.active {
+      border-color: rgba(255,107,107,.9);
+      box-shadow: 0 0 0 3px rgba(255,107,107,.16), inset 0 1px 0 rgba(255,255,255,0.12);
+    }
+
+    .subline {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+      justify-content: space-between;
+    }
+
+    .wide-btn {
+      min-height: 46px;
+      flex: 1;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.07);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 950;
+      touch-action: manipulation;
+    }
+
+    .wide-btn.warn {
+      color: #fff2c7;
+      background: rgba(255, 209, 102, .10);
+    }
+
+    .drawer {
+      position: fixed;
+      z-index: 8;
+      inset: auto calc(10px + var(--safe-right)) calc(10px + var(--safe-bottom)) calc(10px + var(--safe-left));
+      max-height: min(72dvh, 590px);
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 26px;
+      background: rgba(13, 17, 29, .96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 24px 80px rgba(0,0,0,.5);
+      transform: translateY(calc(100% + 30px));
+      transition: transform .22s ease;
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+
+    .drawer.show { transform: translateY(0); }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 14px 15px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .drawer-head b {
+      font-size: 21px;
+    }
+
+    .drawer-body {
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px 15px 18px;
+      touch-action: pan-y;
+    }
+
+    .event {
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(255,255,255,.055);
+      border-radius: 17px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+      font-size: 17px;
+      line-height: 1.45;
+      font-weight: 800;
+    }
+
+    .event small {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .settings-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .setting-card {
+      border: 1px solid rgba(255,255,255,.11);
+      border-radius: 18px;
+      background: rgba(255,255,255,.05);
+      padding: 12px;
+    }
+
+    .setting-card b { font-size: 18px; display:block; margin-bottom: 8px; }
+    .setting-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .chip {
+      min-height: 42px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.07);
+      color: var(--text);
+      padding: 0 13px;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .chip.active {
+      background: rgba(125, 211, 252, .18);
+      border-color: rgba(125, 211, 252, .54);
+    }
+
+    .confirm-reset {
+      color: #ffe3e3;
+      border-color: rgba(255, 107, 107, .34);
+      background: rgba(255, 107, 107, .12);
+    }
+
+    .power-ring {
+      position: fixed;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,.85);
+      box-shadow: 0 0 0 8px rgba(167,139,250,.18), 0 0 28px rgba(167,139,250,.6);
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0;
+      z-index: 9;
+    }
+
+    .power-ring.show { opacity: 1; }
+
+    @media (max-height: 740px) {
+      .stat { min-height: 40px; padding: 5px 6px; }
+      .tool { min-height: 56px; border-radius: 17px; }
+      .topbar { gap: 6px; padding-bottom: 6px; }
+      .world-shell { padding-top: 6px; padding-bottom: 6px; }
+    }
+
+    @media (orientation: landscape) and (max-height: 520px) {
+      #app { grid-template-rows: auto 1fr; grid-template-columns: 1fr 260px; }
+      .topbar { grid-column: 1 / -1; }
+      .toolbox { border-top: 0; border-right: 1px solid var(--line); padding-bottom: 10px; }
+      .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .subline { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="title-row">
+        <div class="brand">
+          <span class="orb" aria-hidden="true"></span>
+          <h1>جهانک</h1>
+        </div>
+        <div class="mini-actions">
+          <button id="logBtn" class="pill-btn" type="button">تاریخ</button>
+          <button id="settingsBtn" class="icon-btn" type="button" aria-label="تنظیمات">⚙️</button>
+        </div>
+      </div>
+      <section class="stats" aria-label="آمار جهان">
+        <div class="stat"><b id="statPop">۰</b><span>زنده</span></div>
+        <div class="stat"><b id="statSpecies">۰</b><span>گونه</span></div>
+        <div class="stat"><b id="statGen">۰</b><span>نسل غالب</span></div>
+        <div class="stat"><b id="statRisk">۰٪</b><span>خطر</span></div>
+      </section>
+    </header>
+
+    <main class="world-shell">
+      <section class="canvas-card">
+        <canvas id="world" aria-label="جهان زنده"></canvas>
+        <div id="toast" class="toast"><span>جهان بیدار شد.</span><small>اکنون</small></div>
+        <div id="inspect" class="inspect"></div>
+      </section>
+    </main>
+
+    <footer class="toolbox">
+      <div class="tool-grid" role="toolbar" aria-label="ابزارهای خداگونه">
+        <button class="tool active" data-tool="create" type="button"><span class="emoji">🧬</span><span class="label">خلق</span></button>
+        <button class="tool" data-tool="food" type="button"><span class="emoji">🌱</span><span class="label">غذا</span></button>
+        <button class="tool" data-tool="rain" type="button"><span class="emoji">🌧️</span><span class="label">باران</span></button>
+        <button class="tool danger" data-tool="fire" type="button"><span class="emoji">🔥</span><span class="label">آتش</span></button>
+        <button class="tool danger" data-tool="curse" type="button"><span class="emoji">☠️</span><span class="label">نفرین</span></button>
+        <button class="tool" data-tool="inspect" type="button"><span class="emoji">👁️</span><span class="label">مشاهده</span></button>
+        <button class="tool" id="viewBtn" data-tool="view" type="button"><span class="emoji">🗺️</span><span class="label">دید</span></button>
+        <button class="tool" id="pauseBtn" data-tool="pause" type="button"><span class="emoji">⏸</span><span class="label">توقف</span></button>
+      </div>
+      <div class="subline">
+        <button id="speedBtn" class="wide-btn" type="button">سرعت: 1×</button>
+        <button id="seedBtn" class="wide-btn warn" type="button">جهان تازه</button>
+      </div>
+    </footer>
+  </div>
+
+  <div id="powerRing" class="power-ring"></div>
+
+  <section id="drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <b id="drawerTitle">تاریخ جهان</b>
+      <button id="closeDrawer" class="icon-btn" type="button">×</button>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+  </section>
+
+<script>
+(() => {
+  'use strict';
+
+  // ============================================================
+  // جهانک V1 — Mobile-first evolutionary god simulation
+  // یک فایل؛ بدون کتابخانه خارجی؛ مخصوص لمس و صفحه‌های بلند مثل آیفون ۱۷
+  // ============================================================
+
+  const $ = (q, root = document) => root.querySelector(q);
+  const $$ = (q, root = document) => Array.from(root.querySelectorAll(q));
+
+  const els = {
+    app: $('#app'),
+    canvas: $('#world'),
+    toast: $('#toast'),
+    inspect: $('#inspect'),
+    powerRing: $('#powerRing'),
+    drawer: $('#drawer'),
+    drawerTitle: $('#drawerTitle'),
+    drawerBody: $('#drawerBody'),
+    statPop: $('#statPop'),
+    statSpecies: $('#statSpecies'),
+    statGen: $('#statGen'),
+    statRisk: $('#statRisk'),
+    speedBtn: $('#speedBtn'),
+    pauseBtn: $('#pauseBtn'),
+    seedBtn: $('#seedBtn'),
+    viewBtn: $('#viewBtn'),
+    logBtn: $('#logBtn'),
+    settingsBtn: $('#settingsBtn'),
+    closeDrawer: $('#closeDrawer')
+  };
+
+  const CFG = {
+    GW: 80,
+    GH: 144,
+    START_CREATURES: 54,
+    MAX_CREATURES: 185,
+    MAX_SPECIES: 18,
+    MAX_GROUPS: 18,
+    FIXED_DT: 1 / 30,
+    MAX_STEPS_PER_FRAME: 5,
+    WORLD_UPDATES_PER_TICK: 1,
+    AUTOSAVE_EVERY_TICKS: 30 * 20,
+    UI_EVERY_TICKS: 10,
+    GROUP_EVERY_TICKS: 55,
+    SPECIES_EVERY_TICKS: 95,
+    HISTORY_SCAN_EVERY_TICKS: 120,
+    RELATION_LIMIT: 10,
+    DPR_BALANCED: 2,
+    DPR_SHARP: 3,
+    DPR_LIGHT: 1.35
+  };
+
+  const VIEW_MODES = [
+    { key: 'normal', label: 'عادی', emoji: '🗺️' },
+    { key: 'food', label: 'غذا', emoji: '🌱' },
+    { key: 'water', label: 'آب', emoji: '💧' },
+    { key: 'danger', label: 'خطر', emoji: '⚠️' },
+    { key: 'god', label: 'فشار خدا', emoji: '⚡' },
+    { key: 'death', label: 'مرگ', emoji: '🩸' },
+    { key: 'intelligence', label: 'هوش', emoji: '🧠' },
+    { key: 'territory', label: 'قلمرو', emoji: '🏴' }
+  ];
+
+  const COLORS = [
+    '#7dd3fc', '#fb7185', '#a7f3d0', '#fbbf24', '#c084fc', '#f97316',
+    '#93c5fd', '#bef264', '#f0abfc', '#67e8f9', '#fdba74', '#d8b4fe',
+    '#86efac', '#fda4af', '#fde68a', '#99f6e4', '#c4b5fd', '#e2e8f0'
+  ];
+
+  const clamp = (v, a = 0, b = 1) => v < a ? a : (v > b ? b : v);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const dist2 = (ax, ay, bx, by) => {
+    const dx = ax - bx, dy = ay - by;
+    return dx * dx + dy * dy;
+  };
+  const fmt = n => Math.round(n).toLocaleString('fa-IR');
+  const pct = n => `${Math.round(clamp(n, 0, 1) * 100).toLocaleString('fa-IR')}٪`;
+  const nowMs = () => performance.now();
+
+  class RNG {
+    constructor(seed) { this.s = seed >>> 0 || 0x9e3779b9; }
+    next() {
+      let x = this.s;
+      x ^= x << 13; x ^= x >>> 17; x ^= x << 5;
+      this.s = x >>> 0;
+      return (this.s >>> 0) / 4294967296;
+    }
+    range(a, b) { return a + (b - a) * this.next(); }
+    int(a, b) { return Math.floor(this.range(a, b + 1)); }
+    chance(p) { return this.next() < p; }
+    pick(arr) { return arr[Math.floor(this.next() * arr.length)]; }
+    normal(scale = 1) {
+      // Box-Muller سبک؛ برای جهش ژنی
+      const u = Math.max(1e-6, this.next());
+      const v = Math.max(1e-6, this.next());
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v) * scale;
+    }
+  }
+
+  const state = {
+    seed: (Date.now() ^ 0x51f15e) >>> 0,
+    rng: null,
+    tick: 0,
+    paused: false,
+    hiddenPause: false,
+    speedIndex: 0,
+    speeds: [1, 2, 4, 8],
+    quality: 'balanced',
+    fontMode: 'huge',
+    viewIndex: 0,
+    activeTool: 'create',
+    nextCreatureId: 1,
+    nextSpeciesId: 1,
+    nextGroupId: 1,
+    world: null,
+    creatures: [],
+    species: new Map(),
+    groups: new Map(),
+    events: [],
+    counters: {
+      births: 0,
+      deaths: 0,
+      hunts: 0,
+      extinctions: 0,
+      newSpecies: 0,
+      firstBirth: false,
+      firstDeath: false,
+      firstHunt: false,
+      firstGroup: false,
+      firstExtinction: false,
+      firstSacred: false,
+      firstKillingField: false
+    },
+    stats: {
+      population: 0,
+      speciesCount: 0,
+      dominantGen: 0,
+      risk: 0,
+      food: 0,
+      water: 0,
+      avgIntel: 0,
+      dominantSpeciesId: 0
+    },
+    render: {
+      ctx: null,
+      off: null,
+      offCtx: null,
+      img: null,
+      cssW: 1,
+      cssH: 1,
+      dpr: 1,
+      dirtySize: true
+    },
+    input: {
+      down: false,
+      pointerId: null,
+      startT: 0,
+      lastApply: 0,
+      x: 0,
+      y: 0,
+      gx: 0,
+      gy: 0,
+      power: 0,
+      moved: false
+    },
+    toast: {
+      text: 'جهان بیدار شد.',
+      tick: 0
+    },
+    resetArmedUntil: 0,
+    accumulator: 0,
+    lastFrame: 0
+  };
+
+  function idx(x, y) {
+    x = x < 0 ? 0 : (x >= CFG.GW ? CFG.GW - 1 : x | 0);
+    y = y < 0 ? 0 : (y >= CFG.GH ? CFG.GH - 1 : y | 0);
+    return y * CFG.GW + x;
+  }
+
+  function makeWorld() {
+    const n = CFG.GW * CFG.GH;
+    const w = {
+      food: new Float32Array(n),
+      water: new Float32Array(n),
+      fertility: new Float32Array(n),
+      heat: new Float32Array(n),
+      danger: new Float32Array(n),
+      pollution: new Float32Array(n),
+      disease: new Float32Array(n),
+      blood: new Float32Array(n),
+      corpse: new Float32Array(n),
+      fire: new Float32Array(n),
+      ash: new Float32Array(n),
+      footprint: new Float32Array(n),
+      deathMemory: new Float32Array(n),
+      rainMemory: new Float32Array(n),
+      fireMemory: new Float32Array(n),
+      godFoodMemory: new Float32Array(n),
+      godRainMemory: new Float32Array(n),
+      godWrathMemory: new Float32Array(n),
+      territory: new Int16Array(n)
+    };
+
+    // نویز نرم و river-like برای نقشه پایه
+    const base = new Float32Array(n);
+    for (let y = 0; y < CFG.GH; y++) {
+      for (let x = 0; x < CFG.GW; x++) {
+        const i = idx(x, y);
+        const lat = Math.abs((y / CFG.GH) - 0.52);
+        const wave = Math.sin(x * 0.18 + y * 0.035) * 0.12 + Math.cos(y * 0.12) * 0.10;
+        base[i] = clamp(0.54 - lat * 0.55 + wave + state.rng.normal(0.14), 0, 1);
+      }
+    }
+    // Smooth چند پاسه
+    for (let pass = 0; pass < 4; pass++) {
+      const tmp = new Float32Array(base);
+      for (let y = 1; y < CFG.GH - 1; y++) {
+        for (let x = 1; x < CFG.GW - 1; x++) {
+          const i = idx(x, y);
+          base[i] = (tmp[i] * 4 + tmp[i-1] + tmp[i+1] + tmp[i-CFG.GW] + tmp[i+CFG.GW]) / 8;
+        }
+      }
+    }
+
+    const riverX = state.rng.range(CFG.GW * 0.25, CFG.GW * 0.72);
+    const riverDrift = state.rng.range(-0.45, 0.45);
+    for (let y = 0; y < CFG.GH; y++) {
+      const rx = riverX + Math.sin(y * 0.07 + state.seed * 0.00001) * 10 + (y - CFG.GH/2) * riverDrift * 0.06;
+      for (let x = 0; x < CFG.GW; x++) {
+        const i = idx(x, y);
+        const dRiver = Math.abs(x - rx);
+        const river = Math.exp(-(dRiver * dRiver) / 18);
+        w.water[i] = clamp(river * 0.95 + (base[i] > 0.63 ? state.rng.range(0, 0.25) : 0), 0, 1);
+        w.fertility[i] = clamp(base[i] * 0.72 + w.water[i] * 0.45 + state.rng.normal(0.04), 0.05, 1);
+        w.food[i] = clamp(w.fertility[i] * state.rng.range(0.18, 0.9) + w.water[i] * 0.16, 0, 1.2);
+        w.heat[i] = clamp(0.38 + Math.abs(y / CFG.GH - 0.5) * 0.45 + state.rng.normal(0.04), 0, 1);
+        w.danger[i] = state.rng.next() < 0.015 ? state.rng.range(0.05, 0.25) : 0;
+      }
+    }
+    return w;
+  }
+
+  function defaultGenes(base = {}) {
+    const r = state.rng;
+    const g = {
+      speed: clamp(r.range(.35, .78)),
+      strength: clamp(r.range(.25, .72)),
+      size: clamp(r.range(.26, .75)),
+      metabolism: clamp(r.range(.28, .78)),
+      fear: clamp(r.range(.24, .78)),
+      aggression: clamp(r.range(.12, .68)),
+      social: clamp(r.range(.18, .78)),
+      dominance: clamp(r.range(.15, .72)),
+      submission: clamp(r.range(.15, .75)),
+      migration: clamp(r.range(.18, .82)),
+      trust: clamp(r.range(.18, .78)),
+      curiosity: clamp(r.range(.16, .82)),
+      intelligence: clamp(r.range(.18, .74)),
+      memory: clamp(r.range(.18, .78)),
+      learning: clamp(r.range(.18, .76)),
+      risk: clamp(r.range(.18, .78)),
+      godDependence: clamp(r.range(.08, .55)),
+      godResistance: clamp(r.range(.08, .55)),
+      heatTolerance: clamp(r.range(.2, .8)),
+      thirstTolerance: clamp(r.range(.2, .8)),
+      hungerTolerance: clamp(r.range(.2, .8)),
+      fertility: clamp(r.range(.22, .8))
+    };
+    for (const k in base) g[k] = clamp(base[k]);
+    return g;
+  }
+
+  function mutateGenes(a, b = null, mutation = 0.055) {
+    const child = {};
+    const keys = Object.keys(a);
+    for (const k of keys) {
+      const v = b ? (a[k] * 0.5 + b[k] * 0.5) : a[k];
+      const rare = state.rng.chance(0.035) ? state.rng.normal(0.18) : 0;
+      child[k] = clamp(v + state.rng.normal(mutation) + rare);
+    }
+    return child;
+  }
+
+  function geneDistance(a, b) {
+    let s = 0, n = 0;
+    for (const k in a) {
+      if (typeof b[k] === 'number') {
+        const d = a[k] - b[k];
+        s += d * d; n++;
+      }
+    }
+    return Math.sqrt(s / Math.max(1, n));
+  }
+
+  function makeSpecies(name, genes, color = null) {
+    const id = state.nextSpeciesId++;
+    const sp = {
+      id,
+      name: name || `گونه ${id.toLocaleString('fa-IR')}`,
+      color: color || COLORS[(id - 1) % COLORS.length],
+      meanGenes: {...genes},
+      bornTick: state.tick,
+      alive: 0,
+      maxGeneration: 0,
+      extinct: false,
+      births: 0,
+      deaths: 0,
+      labelSeed: state.rng.next()
+    };
+    state.species.set(id, sp);
+    return sp;
+  }
+
+  function speciesTitleFromGenes(genes) {
+    const traits = [
+      ['باهوش', genes.intelligence], ['تیزپا', genes.speed], ['زورمند', genes.strength],
+      ['گله‌ای', genes.social], ['جنگجو', genes.aggression], ['مهاجر', genes.migration],
+      ['کم‌مصرف', 1 - genes.metabolism], ['خداجو', genes.godDependence], ['خداگریز', genes.godResistance],
+      ['ترسو', genes.fear]
+    ];
+    traits.sort((a, b) => b[1] - a[1]);
+    const top = traits[0][0];
+    const second = traits[1][1] > .72 ? ` ${traits[1][0]}` : '';
+    return `${top}${second}`;
+  }
+
+  function createCreature(x, y, opts = {}) {
+    if (state.creatures.length >= CFG.MAX_CREATURES) return null;
+    const genes = opts.genes || defaultGenes(opts.baseGenes);
+    let speciesId = opts.speciesId || 0;
+    if (!speciesId) {
+      let closest = null, best = Infinity;
+      for (const sp of state.species.values()) {
+        if (sp.extinct) continue;
+        const d = geneDistance(genes, sp.meanGenes);
+        if (d < best) { best = d; closest = sp; }
+      }
+      if (!closest || best > 0.29 || state.species.size === 0) {
+        const name = speciesTitleFromGenes(genes);
+        closest = makeSpecies(name, genes);
+        if (state.tick > 0) {
+          addEvent(`گونه تازه‌ای پدید آمد: ${closest.name}.`, '🧬');
+          state.counters.newSpecies++;
+        }
+      }
+      speciesId = closest.id;
+    }
+
+    const c = {
+      id: state.nextCreatureId++,
+      x: clamp(x, 1, CFG.GW - 2),
+      y: clamp(y, 1, CFG.GH - 2),
+      vx: state.rng.range(-.1, .1),
+      vy: state.rng.range(-.1, .1),
+      speciesId,
+      groupId: 0,
+      parentA: opts.parentA || 0,
+      parentB: opts.parentB || 0,
+      generation: opts.generation || 1,
+      age: opts.age || 0,
+      health: opts.health || 1,
+      energy: opts.energy || state.rng.range(.55, .95),
+      hunger: opts.hunger || state.rng.range(.12, .42),
+      thirst: opts.thirst || state.rng.range(.12, .38),
+      fear: opts.fear || state.rng.range(.05, .22),
+      pain: 0,
+      fatigue: 0,
+      matingUrge: state.rng.range(0, .3),
+      state: 'wander',
+      genes,
+      memory: {
+        food: null,
+        water: null,
+        danger: null,
+        god: null,
+        lastAttackBy: 0,
+        safe: null
+      },
+      cooldown: {
+        reproduce: state.rng.int(30, 210),
+        decision: state.rng.int(0, 8),
+        attack: 0
+      },
+      stats: {
+        kills: 0,
+        births: 0,
+        nearDeath: 0,
+        godHelp: 0,
+        godHarm: 0,
+        foodFound: 0,
+        waterFound: 0
+      },
+      relations: []
+    };
+    state.creatures.push(c);
+    const sp = state.species.get(speciesId);
+    if (sp) { sp.alive++; sp.births++; sp.maxGeneration = Math.max(sp.maxGeneration, c.generation); }
+    return c;
+  }
+
+  function addRelation(c, id, trustDelta = 0, fearDelta = 0, rivalryDelta = 0) {
+    if (!id || id === c.id) return;
+    let rel = c.relations.find(r => r.id === id);
+    if (!rel) {
+      if (c.relations.length >= CFG.RELATION_LIMIT) c.relations.sort((a,b) => (a.t + a.f + a.r) - (b.t + b.f + b.r)).shift();
+      rel = { id, t: 0, f: 0, r: 0, age: 0 };
+      c.relations.push(rel);
+    }
+    rel.t = clamp(rel.t + trustDelta, -1, 1);
+    rel.f = clamp(rel.f + fearDelta, 0, 1);
+    rel.r = clamp(rel.r + rivalryDelta, 0, 1);
+    rel.age = 0;
+  }
+
+  function remember(c, type, x, y, quality = 1) {
+    const ttlBase = 180 + c.genes.memory * 700 + c.genes.intelligence * 440;
+    c.memory[type] = {
+      x: clamp(x, 0, CFG.GW - 1),
+      y: clamp(y, 0, CFG.GH - 1),
+      q: clamp(quality),
+      ttl: ttlBase * (0.55 + c.genes.learning)
+    };
+  }
+
+  function decayCreatureMemory(c) {
+    for (const k of ['food', 'water', 'danger', 'god', 'safe']) {
+      const m = c.memory[k];
+      if (!m) continue;
+      m.ttl -= 1;
+      m.q *= (0.998 - c.genes.learning * 0.00035);
+      if (m.ttl <= 0 || m.q < .04) c.memory[k] = null;
+    }
+    for (const r of c.relations) r.age++;
+    if (c.relations.length && state.tick % 50 === 0) {
+      c.relations = c.relations.filter(r => r.age < 2400 && (Math.abs(r.t) + r.f + r.r) > .04);
+    }
+  }
+
+  function addEvent(text, icon = '✦', important = false) {
+    const e = { tick: state.tick, text, icon, important };
+    state.events.unshift(e);
+    if (state.events.length > 90) state.events.length = 90;
+    state.toast.text = `${icon} ${text}`;
+    state.toast.tick = state.tick;
+    els.toast.firstElementChild.textContent = `${icon} ${text}`;
+    els.toast.lastElementChild.textContent = `روز ${fmt(Math.max(1, state.tick / 30))}`;
+  }
+
+  function resetState(seed = (Date.now() ^ (Math.random() * 0xffffffff)) >>> 0) {
+    state.seed = seed >>> 0;
+    state.rng = new RNG(state.seed);
+    state.tick = 0;
+    state.paused = false;
+    state.hiddenPause = false;
+    state.nextCreatureId = 1;
+    state.nextSpeciesId = 1;
+    state.nextGroupId = 1;
+    state.creatures = [];
+    state.species = new Map();
+    state.groups = new Map();
+    state.events = [];
+    state.counters = {
+      births: 0,
+      deaths: 0,
+      hunts: 0,
+      extinctions: 0,
+      newSpecies: 0,
+      firstBirth: false,
+      firstDeath: false,
+      firstHunt: false,
+      firstGroup: false,
+      firstExtinction: false,
+      firstSacred: false,
+      firstKillingField: false
+    };
+    state.world = makeWorld();
+
+    // سه تم ژنی اولیه برای تنوع واقعی‌تر
+    const baseA = defaultGenes({ social: .68, intelligence: .46, aggression: .22, godDependence: .32 });
+    const baseB = defaultGenes({ speed: .72, fear: .66, migration: .72, intelligence: .38, godResistance: .35 });
+    const baseC = defaultGenes({ strength: .72, size: .68, aggression: .62, social: .36, intelligence: .33 });
+    const spA = makeSpecies('گله‌داران', baseA, COLORS[0]);
+    const spB = makeSpecies('مهاجران', baseB, COLORS[1]);
+    const spC = makeSpecies('شکارچیان خام', baseC, COLORS[3]);
+
+    for (let i = 0; i < CFG.START_CREATURES; i++) {
+      const p = findSpawnPoint();
+      const roll = state.rng.next();
+      const sp = roll < .48 ? spA : (roll < .82 ? spB : spC);
+      createCreature(p.x, p.y, {
+        genes: mutateGenes(sp.meanGenes, null, 0.04),
+        speciesId: sp.id,
+        generation: 1,
+        age: state.rng.range(0, 12)
+      });
+    }
+    addEvent('جهان تازه با سه دودمان بیدار شد.', '🌍', true);
+    updateSpeciesStats(true);
+    updateGlobalStats();
+    updateUI(true);
+    resizeCanvas(true);
+  }
+
+  function findSpawnPoint() {
+    let best = { x: CFG.GW / 2, y: CFG.GH / 2, s: -1 };
+    for (let k = 0; k < 80; k++) {
+      const x = state.rng.int(4, CFG.GW - 5), y = state.rng.int(8, CFG.GH - 9), i = idx(x, y), w = state.world;
+      const s = w.food[i] * 0.9 + w.water[i] * 0.7 + w.fertility[i] * 0.35 - w.danger[i] - w.fire[i] * 3;
+      if (s > best.s) best = { x, y, s };
+    }
+    return best;
+  }
+
+  function updateWorld() {
+    const w = state.world;
+    let totalRisk = 0, totalFood = 0, totalWater = 0;
+    const seasonal = Math.sin(state.tick / (30 * 110)) * 0.06;
+    for (let i = 0; i < w.food.length; i++) {
+      const water = w.water[i];
+      const fire = w.fire[i];
+      const pollution = w.pollution[i];
+      const fertility = w.fertility[i];
+      const heat = w.heat[i] + seasonal;
+
+      // رشد غذا؛ آب و حاصل‌خیزی لازم است، آلودگی و آتش خراب می‌کند.
+      const growth = fertility * (0.0025 + water * 0.006) * (1 - clamp(pollution * .75)) * (1 - clamp(fire * 1.5));
+      w.food[i] = clamp(w.food[i] + growth - 0.0009 - fire * 0.035, 0, 1.45);
+
+      // آب تبخیر می‌شود؛ باران/حافظه باران آرام محو می‌شود.
+      w.water[i] = clamp(w.water[i] - (0.00055 + heat * 0.0008) + w.rainMemory[i] * 0.0007, 0, 1.25);
+      w.rainMemory[i] *= 0.9975;
+
+      // آتش هم ویرانگر است هم خاکستر می‌سازد.
+      if (fire > 0.002) {
+        w.danger[i] = clamp(w.danger[i] + fire * 0.035);
+        w.blood[i] = clamp(w.blood[i] + fire * 0.0015);
+        w.ash[i] = clamp(w.ash[i] + fire * 0.004);
+        w.fireMemory[i] = clamp(w.fireMemory[i] + fire * 0.0022);
+        w.fire[i] *= (0.956 - water * 0.016);
+      } else {
+        w.fire[i] = 0;
+      }
+
+      // خاکستر بعداً زمین را کمی حاصل‌خیزتر می‌کند.
+      if (w.ash[i] > 0.001) {
+        w.fertility[i] = clamp(w.fertility[i] + w.ash[i] * 0.00085 - pollution * 0.0004, 0.03, 1.15);
+        w.ash[i] *= 0.9984;
+      }
+
+      // جسد: غذا + آلودگی + بیماری.
+      if (w.corpse[i] > 0.001) {
+        w.food[i] = clamp(w.food[i] + w.corpse[i] * 0.0035, 0, 1.5);
+        w.pollution[i] = clamp(w.pollution[i] + w.corpse[i] * 0.0016, 0, 1.25);
+        w.corpse[i] *= 0.995;
+      }
+
+      // بیماری از تراکم آلودگی/جسد/باران زیاد می‌آید.
+      const diseaseRise = (w.pollution[i] * 0.0009 + Math.max(0, water - .85) * 0.00045 + w.corpse[i] * 0.00065);
+      w.disease[i] = clamp(w.disease[i] + diseaseRise - 0.00075 - fire * 0.002, 0, 1.1);
+
+      // حافظه‌ها محو می‌شوند ولی زود پاک نمی‌شوند.
+      w.danger[i] = clamp(w.danger[i] * 0.986 + w.fire[i] * 0.02 + w.deathMemory[i] * 0.0015 + w.disease[i] * 0.006, 0, 1.2);
+      w.pollution[i] *= 0.9985;
+      w.blood[i] *= 0.992;
+      w.footprint[i] *= 0.986;
+      w.deathMemory[i] *= 0.9986;
+      w.fireMemory[i] *= 0.9991;
+      w.godFoodMemory[i] *= 0.9990;
+      w.godRainMemory[i] *= 0.9987;
+      w.godWrathMemory[i] *= 0.9992;
+
+      totalRisk += clamp(w.danger[i] + w.disease[i] * .55 + w.fire[i] * 1.3 + w.pollution[i] * .35, 0, 1);
+      totalFood += w.food[i];
+      totalWater += w.water[i];
+    }
+    state.stats.risk = totalRisk / w.food.length;
+    state.stats.food = totalFood / w.food.length;
+    state.stats.water = totalWater / w.food.length;
+  }
+
+  function senseBestCell(c, layerName, radius, preferSafe = true) {
+    const w = state.world;
+    const layer = w[layerName];
+    const cx = c.x | 0, cy = c.y | 0;
+    const intel = c.genes.intelligence;
+    const riskSense = .28 + c.genes.risk * .55 + intel * .45;
+    let best = null, bestScore = -999;
+    const step = radius > 11 ? 2 : 1;
+    for (let yy = Math.max(0, cy - radius); yy <= Math.min(CFG.GH - 1, cy + radius); yy += step) {
+      for (let xx = Math.max(0, cx - radius); xx <= Math.min(CFG.GW - 1, cx + radius); xx += step) {
+        const i = idx(xx, yy);
+        const val = layer[i];
+        if (val <= .04) continue;
+        const d = Math.sqrt(dist2(c.x, c.y, xx + .5, yy + .5));
+        const risk = (w.danger[i] + w.fire[i] * 1.4 + w.deathMemory[i] * .35 + w.disease[i] * .25) * riskSense;
+        const godBias = c.genes.godDependence * w.godFoodMemory[i] * .25 - c.genes.godResistance * w.godWrathMemory[i] * .45;
+        const score = val * 2.4 + godBias - d * .055 - (preferSafe ? risk : risk * .25);
+        if (score > bestScore) { bestScore = score; best = { x: xx + .5, y: yy + .5, score, val }; }
+      }
+    }
+    return best;
+  }
+
+  function nearestCreature(c, predicate, radius = 8) {
+    let best = null, bestD = radius * radius;
+    for (const o of state.creatures) {
+      if (o === c || o.health <= 0) continue;
+      const d = dist2(c.x, c.y, o.x, o.y);
+      if (d < bestD && (!predicate || predicate(o, d))) {
+        bestD = d;
+        best = o;
+      }
+    }
+    return best ? { c: best, d2: bestD } : null;
+  }
+
+  function localCreaturePressure(c, radius = 7) {
+    let crowd = 0, predators = 0, prey = 0, mates = 0, groupNear = 0;
+    const r2 = radius * radius;
+    for (const o of state.creatures) {
+      if (o === c || o.health <= 0) continue;
+      const d = dist2(c.x, c.y, o.x, o.y);
+      if (d > r2) continue;
+      crowd++;
+      const threat = (o.genes.strength * o.genes.size * (0.55 + o.genes.aggression)) - (c.genes.strength * c.genes.size * .55);
+      if (threat > .12) predators += threat * (1 - Math.sqrt(d) / radius);
+      if (threat < -.10 && c.genes.aggression > .35) prey += (-threat) * (1 - Math.sqrt(d) / radius);
+      if (o.speciesId === c.speciesId && o.age > 8 && o.energy > .45 && o.hunger < .55 && o.thirst < .55) mates++;
+      if (c.groupId && o.groupId === c.groupId) groupNear++;
+    }
+    return { crowd, predators: clamp(predators), prey: clamp(prey), mates, groupNear };
+  }
+
+  function updateCreatures() {
+    const w = state.world;
+    const dead = [];
+
+    for (const c of state.creatures) {
+      if (c.health <= 0) { dead.push(c); continue; }
+      decayCreatureMemory(c);
+
+      const gx = clamp(c.x | 0, 0, CFG.GW - 1);
+      const gy = clamp(c.y | 0, 0, CFG.GH - 1);
+      const i = idx(gx, gy);
+      const g = c.genes;
+
+      c.age += CFG.FIXED_DT;
+      c.cooldown.reproduce = Math.max(0, c.cooldown.reproduce - 1);
+      c.cooldown.attack = Math.max(0, c.cooldown.attack - 1);
+      c.cooldown.decision = Math.max(0, c.cooldown.decision - 1);
+
+      // هزینه بدن و مغز: هوش گران است.
+      const cognitionCost = 0.00035 + g.intelligence * (0.00095 + c.fear * 0.00055);
+      const bodyCost = 0.0010 + g.metabolism * 0.0022 + g.size * 0.0011 + g.speed * 0.00055;
+      c.energy = clamp(c.energy - bodyCost - cognitionCost, -0.5, 1.25);
+      c.hunger = clamp(c.hunger + bodyCost * (1.05 + g.size * .7), 0, 1.6);
+      c.thirst = clamp(c.thirst + (0.0017 + state.world.heat[i] * .0012) * (1.1 - g.thirstTolerance * .35), 0, 1.6);
+      c.fatigue = clamp(c.fatigue * .985 + Math.abs(c.vx + c.vy) * .012, 0, 1);
+      c.matingUrge = clamp(c.matingUrge + 0.0012 * g.fertility * (1 - c.hunger * .4) * (1 - c.thirst * .4), 0, 1.2);
+
+      // محیط روی سلامتی/ترس اثر می‌گذارد.
+      const localRisk = w.danger[i] + w.fire[i] * 1.8 + w.pollution[i] * .45 + w.disease[i] * .65 + w.deathMemory[i] * .12;
+      const knownDanger = (w.fireMemory[i] * .9 + w.deathMemory[i] * .5 + w.godWrathMemory[i] * .65) * (0.25 + g.intelligence * .75 + g.memory * .35);
+      c.fear = clamp(c.fear * .93 + (localRisk * (.34 + g.fear * .5)) + knownDanger * .015, 0, 1.4);
+
+      if (w.fire[i] > .05) {
+        c.health -= w.fire[i] * (0.017 - g.heatTolerance * .006);
+        c.pain = clamp(c.pain + w.fire[i] * .05);
+        c.stats.godHarm += w.godWrathMemory[i] > .05 ? 1 : 0;
+        remember(c, 'danger', c.x, c.y, w.fire[i]);
+      }
+      if (w.disease[i] > .25 && state.rng.chance(w.disease[i] * (0.012 - g.intelligence * .003))) {
+        c.health -= w.disease[i] * 0.006;
+        c.energy -= w.disease[i] * 0.004;
+      }
+      if (c.hunger > .78 + g.hungerTolerance * .42) c.health -= (c.hunger - .78) * .006;
+      if (c.thirst > .72 + g.thirstTolerance * .42) c.health -= (c.thirst - .72) * .008;
+      if (c.energy < 0) c.health += c.energy * .0045;
+      if (c.age > 85 + g.size * 38 + g.hungerTolerance * 20) c.health -= (c.age - 85) * 0.00024;
+
+      // خوردن و نوشیدن
+      if (w.food[i] > .04 && (c.hunger > .28 || c.energy < .58)) {
+        const eat = Math.min(w.food[i], 0.018 + g.size * .018);
+        w.food[i] -= eat;
+        c.hunger = clamp(c.hunger - eat * (1.45 + g.metabolism), 0, 1.4);
+        c.energy = clamp(c.energy + eat * (0.55 + g.metabolism * .55), 0, 1.2);
+        c.stats.foodFound++;
+        remember(c, 'food', c.x, c.y, w.food[i] + .3);
+        if (w.godFoodMemory[i] > .08) {
+          c.stats.godHelp++;
+          g.godDependence = clamp(g.godDependence + 0.00018 * g.learning);
+          remember(c, 'god', c.x, c.y, w.godFoodMemory[i]);
+        }
+      }
+      if (w.water[i] > .04 && c.thirst > .22) {
+        const drink = Math.min(w.water[i], 0.014 + g.size * .012);
+        w.water[i] -= drink * .35;
+        c.thirst = clamp(c.thirst - drink * (1.7 + g.thirstTolerance), 0, 1.3);
+        c.energy = clamp(c.energy + drink * .06, 0, 1.2);
+        c.stats.waterFound++;
+        remember(c, 'water', c.x, c.y, w.water[i] + .3);
+      }
+
+      const pressure = localCreaturePressure(c, 8 + g.intelligence * 7);
+      const predatorThreat = pressure.predators;
+      c.fear = clamp(c.fear + predatorThreat * (0.015 + g.fear * .012), 0, 1.45);
+
+      let target = null;
+      let mode = 'wander';
+      let scoreBest = -999;
+      const perception = Math.round(5 + g.intelligence * 12 + g.memory * 5 + g.curiosity * 4);
+      const riskSense = .22 + g.risk * .52 + g.intelligence * .56;
+      const localGodFood = w.godFoodMemory[i];
+      const localGodWrath = w.godWrathMemory[i];
+      const divineAmbivalence = g.godDependence * localGodFood - g.godResistance * localGodWrath;
+
+      function consider(name, score, t) {
+        if (score > scoreBest) { scoreBest = score; mode = name; target = t || null; }
+      }
+
+      // فرار: هوش با نشانه‌ها زودتر تهدید را می‌فهمد.
+      const fleeScore = c.fear * (1.35 + g.fear) + localRisk * riskSense + predatorThreat * (1.4 + g.intelligence) + w.deathMemory[i] * .22 - c.energy * .18;
+      if (fleeScore > .36) {
+        let awayX = c.x, awayY = c.y;
+        const dangerM = c.memory.danger;
+        if (dangerM) { awayX = dangerM.x; awayY = dangerM.y; }
+        consider('flee', fleeScore, { x: c.x + (c.x - awayX) * 1.8 + state.rng.range(-4, 4), y: c.y + (c.y - awayY) * 1.8 + state.rng.range(-4, 4) });
+      }
+
+      // غذا: حافظه + حس محیط + فشار خدا.
+      let foodTarget = null;
+      if (c.memory.food && c.memory.food.ttl > 0) {
+        const mi = idx(c.memory.food.x | 0, c.memory.food.y | 0);
+        if (w.food[mi] > .035) foodTarget = { x: c.memory.food.x, y: c.memory.food.y, score: c.memory.food.q + w.food[mi] };
+      }
+      if (!foodTarget || state.rng.chance(.12 + g.curiosity * .09)) {
+        const sensed = senseBestCell(c, 'food', perception, true);
+        if (sensed && (!foodTarget || sensed.score > foodTarget.score)) foodTarget = sensed;
+      }
+      if (foodTarget) {
+        const di = idx(foodTarget.x | 0, foodTarget.y | 0);
+        const risk = (w.danger[di] + w.fire[di] * 1.4 + w.deathMemory[di] * .3 + w.disease[di] * .2) * riskSense;
+        const score = c.hunger * 2.15 + (1 - c.energy) * .42 + foodTarget.score * .35 + g.godDependence * w.godFoodMemory[di] * .48 - risk * (.55 + g.intelligence * .7);
+        consider('food', score, foodTarget);
+      }
+
+      // آب
+      let waterTarget = null;
+      if (c.memory.water && c.memory.water.ttl > 0) {
+        const mi = idx(c.memory.water.x | 0, c.memory.water.y | 0);
+        if (w.water[mi] > .035) waterTarget = { x: c.memory.water.x, y: c.memory.water.y, score: c.memory.water.q + w.water[mi] };
+      }
+      if (!waterTarget || state.rng.chance(.10 + g.curiosity * .07)) {
+        const sensed = senseBestCell(c, 'water', perception, true);
+        if (sensed && (!waterTarget || sensed.score > waterTarget.score)) waterTarget = sensed;
+      }
+      if (waterTarget) {
+        const wi = idx(waterTarget.x | 0, waterTarget.y | 0);
+        const risk = (w.danger[wi] + w.pollution[wi] * .5 + w.disease[wi] * .45) * riskSense;
+        const score = c.thirst * 2.45 + waterTarget.score * .28 - risk * (.5 + g.intelligence * .55);
+        consider('water', score, waterTarget);
+      }
+
+      // شکار: باهوش‌ها هدف ضعیف‌تر انتخاب می‌کنند.
+      if (c.hunger > .46 && g.aggression > .24 && c.energy > .16 && c.cooldown.attack <= 0) {
+        const preySearchR = 4.5 + g.speed * 4 + g.intelligence * 4;
+        const prey = nearestCreature(c, o => {
+          if (o.speciesId === c.speciesId && g.aggression < .72) return false;
+          const myPower = g.strength * g.size * (0.65 + g.aggression) + g.intelligence * .18;
+          const opPower = o.genes.strength * o.genes.size * .75 + o.genes.speed * .35;
+          return myPower > opPower * .86 || o.health < .45;
+        }, preySearchR);
+        if (prey) {
+          const d = Math.sqrt(prey.d2);
+          const vulnerability = (1 - prey.c.health) + (prey.c.hunger + prey.c.thirst) * .2;
+          const score = c.hunger * g.aggression * 1.35 + g.strength * .55 + g.intelligence * .22 + vulnerability - d * .08 - c.fear * .22;
+          consider('hunt', score, { x: prey.c.x, y: prey.c.y, prey: prey.c });
+        }
+      }
+
+      // تولیدمثل
+      if (c.cooldown.reproduce <= 0 && c.age > 8 && c.energy > .56 && c.hunger < .55 && c.thirst < .55 && c.health > .62 && state.creatures.length < CFG.MAX_CREATURES) {
+        const densityPenalty = clamp((pressure.crowd - 4) / 14);
+        const mateScore = c.matingUrge * 1.2 + g.fertility * .75 + pressure.mates * .08 - densityPenalty * .75 - c.fear * .45;
+        if (mateScore > .82) {
+          const mate = nearestCreature(c, o => o.speciesId === c.speciesId && o.age > 8 && o.energy > .45 && o.hunger < .62 && o.thirst < .62, 4.3 + g.social * 3);
+          consider('mate', mateScore, mate ? { x: mate.c.x, y: mate.c.y, mate: mate.c } : { x: c.x + state.rng.range(-2, 2), y: c.y + state.rng.range(-2, 2) });
+        }
+      }
+
+      // گروه/رهبر
+      if (c.groupId && g.social > .22) {
+        const gr = state.groups.get(c.groupId);
+        if (gr && gr.leaderId !== c.id) {
+          const leader = state.creatures.find(o => o.id === gr.leaderId);
+          if (leader) {
+            const d = Math.sqrt(dist2(c.x, c.y, leader.x, leader.y));
+            const score = g.social * .66 + g.submission * .28 + (gr.trust || 0) * .24 - d * .025 - c.hunger * .18 - c.thirst * .2;
+            consider('follow', score, { x: leader.x, y: leader.y, leader });
+          }
+        }
+      }
+
+      // نزدیک شدن یا دوری از نواحی دخالت خدا
+      if (Math.abs(divineAmbivalence) > .08) {
+        const sensedGodFood = senseBestCell(c, 'godFoodMemory', Math.max(5, perception - 2), false);
+        const sensedGodWrath = senseBestCell(c, 'godWrathMemory', Math.max(5, perception - 2), false);
+        if (sensedGodFood && g.godDependence > .38) {
+          consider('god-seek', g.godDependence * sensedGodFood.val * .8 + c.hunger * .35 - c.fear * .18, sensedGodFood);
+        }
+        if (sensedGodWrath && g.godResistance > .36) {
+          consider('god-avoid', g.godResistance * sensedGodWrath.val * .9 + g.intelligence * .28, { x: c.x + (c.x - sensedGodWrath.x) * 1.5, y: c.y + (c.y - sensedGodWrath.y) * 1.5 });
+        }
+      }
+
+      // اکتشاف/استراحت fallback
+      if (!target || scoreBest < .18) {
+        if (c.energy < .25 || c.fatigue > .78) {
+          consider('rest', .2 + (1 - c.energy), { x: c.x + state.rng.range(-.8, .8), y: c.y + state.rng.range(-.8, .8) });
+        } else {
+          const wanderR = 2 + g.curiosity * 9 + g.migration * 6;
+          consider('explore', .2 + g.curiosity * .45 + g.migration * .18, {
+            x: c.x + state.rng.range(-wanderR, wanderR),
+            y: c.y + state.rng.range(-wanderR, wanderR)
+          });
+        }
+      }
+
+      c.state = mode;
+
+      // اجرا: شکار و تولیدمثل رو قبل از حرکت چک می‌کنیم.
+      if (mode === 'hunt' && target && target.prey) {
+        const prey = target.prey;
+        const d = Math.sqrt(dist2(c.x, c.y, prey.x, prey.y));
+        if (d < 1.45 + g.size * .75) {
+          attemptAttack(c, prey);
+        }
+      }
+      if (mode === 'mate' && target) {
+        const mate = target.mate;
+        if (!mate || Math.sqrt(dist2(c.x, c.y, mate.x, mate.y)) < 1.6 + g.size) {
+          attemptBirth(c, mate || null);
+        }
+      }
+
+      // حرکت: هوش در خطر سرعت را کمی تعدیل می‌کند؛ موجود احمق‌تر مستقیم‌تر می‌رود.
+      let ax = 0, ay = 0;
+      if (target) {
+        ax = target.x - c.x;
+        ay = target.y - c.y;
+        const len = Math.hypot(ax, ay) || 1;
+        ax /= len; ay /= len;
+      }
+      if (mode === 'rest') { ax *= .12; ay *= .12; c.energy = clamp(c.energy + .003 + g.metabolism * .0015); c.fear *= .965; }
+      else if (mode === 'flee') { ax *= 1.55; ay *= 1.55; }
+      else if (mode === 'hunt') { ax *= 1.24; ay *= 1.24; }
+      else if (mode === 'follow') { ax *= .9; ay *= .9; }
+
+      // نویز رفتاری: هوش و هدف‌مندی نویز را کم می‌کند، کنجکاوی زیادش می‌کند.
+      const noise = (0.38 + g.curiosity * .35) * (1.05 - g.intelligence * .45);
+      ax += state.rng.range(-noise, noise) * .45;
+      ay += state.rng.range(-noise, noise) * .45;
+
+      // پرهیز محلی از آتش/خطر: باهوش‌ها زودتر منحرف می‌شوند.
+      const avoid = (w.fire[i] * 1.8 + w.danger[i] * .55 + w.deathMemory[i] * .2) * (g.intelligence + g.fear + g.risk) * .35;
+      if (avoid > .03 && c.memory.danger) {
+        const dx = c.x - c.memory.danger.x, dy = c.y - c.memory.danger.y;
+        const l = Math.hypot(dx, dy) || 1;
+        ax += dx / l * avoid;
+        ay += dy / l * avoid;
+      }
+
+      const speed = (0.022 + g.speed * 0.078) * (0.72 + c.energy * .55) * (mode === 'rest' ? .18 : 1) * (mode === 'flee' ? 1.28 : 1);
+      c.vx = lerp(c.vx, ax * speed, .32);
+      c.vy = lerp(c.vy, ay * speed, .32);
+      c.x = clamp(c.x + c.vx, .5, CFG.GW - .5);
+      c.y = clamp(c.y + c.vy, .5, CFG.GH - .5);
+
+      const ni = idx(c.x | 0, c.y | 0);
+      w.footprint[ni] = clamp(w.footprint[ni] + 0.025 + g.size * .015, 0, 1);
+
+      // نزدیک‌مرگ برای تاریخ شخصی
+      if (c.health < .24 && state.rng.chance(.01)) c.stats.nearDeath++;
+
+      if (c.health <= 0) dead.push(c);
+    }
+
+    if (dead.length) {
+      for (const c of dead) killCreature(c, c.health <= -0.15 ? 'فروپاشی' : 'مرگ');
+    }
+  }
+
+  function attemptAttack(attacker, prey) {
+    if (!prey || attacker.cooldown.attack > 0 || attacker.health <= 0 || prey.health <= 0) return;
+    const ag = attacker.genes, pg = prey.genes;
+    const my = ag.strength * .72 + ag.size * .46 + ag.speed * .25 + ag.intelligence * .22 + ag.aggression * .38 + attacker.energy * .2;
+    const op = pg.speed * .5 + pg.fear * .28 + pg.intelligence * .22 + pg.strength * .28 + prey.energy * .14;
+    const chance = clamp(0.38 + (my - op) * .45, .08, .88);
+    attacker.cooldown.attack = 45 + Math.round((1 - ag.speed) * 38);
+    attacker.energy = clamp(attacker.energy - .055 - ag.size * .025, 0, 1.2);
+    prey.fear = clamp(prey.fear + .36 + ag.aggression * .2);
+    addRelation(prey, attacker.id, -0.08, 0.22, 0.16);
+    addRelation(attacker, prey.id, 0, 0, 0.08);
+    remember(prey, 'danger', attacker.x, attacker.y, .8);
+    const wi = idx(prey.x | 0, prey.y | 0);
+    state.world.blood[wi] = clamp(state.world.blood[wi] + .08);
+    state.world.danger[wi] = clamp(state.world.danger[wi] + .05);
+
+    if (state.rng.chance(chance)) {
+      const dmg = 0.16 + my * .22 + state.rng.range(0, .13);
+      prey.health -= dmg;
+      prey.pain = clamp(prey.pain + dmg);
+      if (prey.health <= 0) {
+        attacker.stats.kills++;
+        attacker.hunger = clamp(attacker.hunger - .38 - prey.genes.size * .35, 0, 1.2);
+        attacker.energy = clamp(attacker.energy + .16 + prey.genes.size * .18, 0, 1.2);
+        state.counters.hunts++;
+        if (!state.counters.firstHunt) {
+          state.counters.firstHunt = true;
+          addEvent(`اولین شکار ثبت شد؛ ${speciesName(attacker.speciesId)} خون جهان را چشید.`, '🩸', true);
+        } else if (state.rng.chance(.08)) {
+          addEvent(`${speciesName(attacker.speciesId)} شکار موفق داشت.`, '🦷');
+        }
+      }
+    } else {
+      attacker.health -= 0.015 + pg.strength * .025;
+      attacker.fear = clamp(attacker.fear + .08);
+      prey.energy = clamp(prey.energy - .035);
+    }
+  }
+
+  function attemptBirth(parentA, parentB = null) {
+    if (state.creatures.length >= CFG.MAX_CREATURES || parentA.cooldown.reproduce > 0) return;
+    if (parentB && parentB.cooldown.reproduce > 0) return;
+    const a = parentA.genes;
+    const b = parentB ? parentB.genes : null;
+    const local = idx(parentA.x | 0, parentA.y | 0);
+    const w = state.world;
+    const safety = 1 - clamp(w.danger[local] + w.fire[local] * 1.2 + w.disease[local] * .45);
+    const chance = clamp(.19 + a.fertility * .38 + (parentB ? b.fertility * .2 : 0) + safety * .18 - parentA.fear * .12 - parentA.hunger * .14 - parentA.thirst * .14, .02, .86);
+    if (!state.rng.chance(chance)) {
+      parentA.cooldown.reproduce = 100 + state.rng.int(0, 80);
+      return;
+    }
+    const genes = mutateGenes(a, b, 0.048);
+    const generation = 1 + Math.max(parentA.generation, parentB ? parentB.generation : parentA.generation);
+    let speciesId = parentA.speciesId;
+    const sp = state.species.get(speciesId);
+    const dist = sp ? geneDistance(genes, sp.meanGenes) : 0;
+    if (dist > 0.255 && generation > 3 && state.species.size < CFG.MAX_SPECIES && state.rng.chance(0.55)) {
+      const newSp = makeSpecies(speciesTitleFromGenes(genes), genes);
+      speciesId = newSp.id;
+      state.counters.newSpecies++;
+      addEvent(`شاخه‌ای جدا شد: ${newSp.name}.`, '🧬', true);
+    }
+
+    const child = createCreature(parentA.x + state.rng.range(-1.4, 1.4), parentA.y + state.rng.range(-1.4, 1.4), {
+      genes,
+      speciesId,
+      parentA: parentA.id,
+      parentB: parentB ? parentB.id : 0,
+      generation,
+      health: .78,
+      energy: .48,
+      hunger: .28,
+      thirst: .26,
+      fear: parentA.fear * .2
+    });
+    if (child) {
+      parentA.energy = clamp(parentA.energy - .22 - a.size * .08, 0, 1.1);
+      parentA.matingUrge = 0;
+      parentA.cooldown.reproduce = 260 + Math.round((1 - a.fertility) * 260) + state.rng.int(0, 100);
+      parentA.stats.births++;
+      if (parentB) {
+        parentB.energy = clamp(parentB.energy - .16 - parentB.genes.size * .06, 0, 1.1);
+        parentB.matingUrge = 0;
+        parentB.cooldown.reproduce = 250 + Math.round((1 - parentB.genes.fertility) * 260) + state.rng.int(0, 100);
+        parentB.stats.births++;
+        addRelation(parentA, parentB.id, .1, 0, 0);
+        addRelation(parentB, parentA.id, .1, 0, 0);
+      }
+      state.counters.births++;
+      if (!state.counters.firstBirth) {
+        state.counters.firstBirth = true;
+        addEvent('اولین تولد رخ داد؛ جهان وارد نسل دوم شد.', '👶', true);
+      } else if (generation % 5 === 0 && state.rng.chance(.22)) {
+        addEvent(`نسل ${generation.toLocaleString('fa-IR')} در ${speciesName(speciesId)} دیده شد.`, '👶');
+      }
+    }
+  }
+
+  function killCreature(c, reason = 'مرگ') {
+    const pos = state.creatures.indexOf(c);
+    if (pos < 0) return;
+    state.creatures.splice(pos, 1);
+    const i = idx(c.x | 0, c.y | 0);
+    const w = state.world;
+    w.corpse[i] = clamp(w.corpse[i] + .16 + c.genes.size * .42, 0, 2.5);
+    w.pollution[i] = clamp(w.pollution[i] + .04 + c.genes.size * .12, 0, 1.5);
+    w.deathMemory[i] = clamp(w.deathMemory[i] + .18 + c.genes.size * .35, 0, 2);
+    w.blood[i] = clamp(w.blood[i] + .08 + c.genes.size * .12, 0, 1.4);
+    w.danger[i] = clamp(w.danger[i] + .07, 0, 1.4);
+    const sp = state.species.get(c.speciesId);
+    if (sp) { sp.alive = Math.max(0, sp.alive - 1); sp.deaths++; }
+    state.counters.deaths++;
+    if (!state.counters.firstDeath) {
+      state.counters.firstDeath = true;
+      addEvent(`اولین مرگ ثبت شد؛ خاک جهان حافظه گرفت.`, '🪦', true);
+    } else if (state.rng.chance(.035)) {
+      addEvent(`${speciesName(c.speciesId)} یک عضو از دست داد.`, '🪦');
+    }
+
+    if (c.groupId) {
+      const gr = state.groups.get(c.groupId);
+      if (gr && gr.leaderId === c.id) {
+        addEvent(`رهبر یک گروه از ${speciesName(c.speciesId)} مرد؛ گله لرزید.`, '👑', true);
+        state.groups.delete(c.groupId);
+        for (const o of state.creatures) if (o.groupId === c.groupId) { o.groupId = 0; o.fear = clamp(o.fear + .25); }
+      }
+    }
+  }
+
+  function speciesName(id) {
+    const sp = state.species.get(id);
+    return sp ? sp.name : 'بی‌نام‌ها';
+  }
+
+  function updateGroups() {
+    // پاک‌سازی قلمروها
+    state.world.territory.fill(0);
+    state.groups.clear();
+    for (const c of state.creatures) c.groupId = 0;
+    let groupCount = 0;
+    const used = new Set();
+
+    for (const c of state.creatures) {
+      if (used.has(c.id) || c.health <= 0 || c.genes.social < .34) continue;
+      const members = [c];
+      used.add(c.id);
+      const r = 5 + c.genes.social * 8 + c.genes.intelligence * 3;
+      const r2 = r * r;
+      for (const o of state.creatures) {
+        if (used.has(o.id) || o === c || o.health <= 0) continue;
+        if (o.speciesId !== c.speciesId && (c.genes.trust + o.genes.trust) < 1.15) continue;
+        if ((c.genes.social + o.genes.social) < .76) continue;
+        if (dist2(c.x, c.y, o.x, o.y) <= r2) {
+          members.push(o);
+          used.add(o.id);
+          if (members.length >= 14) break;
+        }
+      }
+      if (members.length >= 3 && groupCount < CFG.MAX_GROUPS) {
+        groupCount++;
+        const id = state.nextGroupId++;
+        let sx = 0, sy = 0, trust = 0, aggression = 0, hunger = 0, fear = 0;
+        let leader = members[0], leaderScore = -999;
+        for (const m of members) {
+          sx += m.x; sy += m.y;
+          trust += m.genes.trust; aggression += m.genes.aggression; hunger += m.hunger; fear += m.fear;
+          const score = m.genes.dominance * .55 + m.genes.strength * .33 + m.genes.intelligence * .38 + m.stats.foodFound * .002 + m.stats.kills * .04 + m.health * .2 - m.age * .001;
+          if (score > leaderScore) { leaderScore = score; leader = m; }
+        }
+        const cx = sx / members.length, cy = sy / members.length;
+        const gr = {
+          id,
+          leaderId: leader.id,
+          speciesId: c.speciesId,
+          x: cx,
+          y: cy,
+          radius: Math.min(12, 4 + members.length * .7),
+          count: members.length,
+          trust: trust / members.length,
+          aggression: aggression / members.length,
+          hunger: hunger / members.length,
+          fear: fear / members.length,
+          age: 0
+        };
+        state.groups.set(id, gr);
+        for (const m of members) m.groupId = id;
+        // قلمرو را روی grid علامت می‌زنیم.
+        const rr = Math.ceil(gr.radius);
+        for (let yy = Math.max(0, (cy | 0) - rr); yy <= Math.min(CFG.GH - 1, (cy | 0) + rr); yy++) {
+          for (let xx = Math.max(0, (cx | 0) - rr); xx <= Math.min(CFG.GW - 1, (cx | 0) + rr); xx++) {
+            if (dist2(xx + .5, yy + .5, cx, cy) < gr.radius * gr.radius) state.world.territory[idx(xx, yy)] = id;
+          }
+        }
+        if (!state.counters.firstGroup) {
+          state.counters.firstGroup = true;
+          addEvent(`اولین گروه شکل گرفت؛ رهبرش از ${speciesName(c.speciesId)} است.`, '👑', true);
+        } else if (state.rng.chance(.12)) {
+          addEvent(`یک گروه ${members.length.toLocaleString('fa-IR')} عضوی در ${speciesName(c.speciesId)} جمع شد.`, '👥');
+        }
+      }
+    }
+  }
+
+  function updateSpeciesStats(force = false) {
+    const aliveBySpecies = new Map();
+    const meanSums = new Map();
+    let totalIntel = 0;
+    for (const c of state.creatures) {
+      aliveBySpecies.set(c.speciesId, (aliveBySpecies.get(c.speciesId) || 0) + 1);
+      totalIntel += c.genes.intelligence;
+      let sum = meanSums.get(c.speciesId);
+      if (!sum) { sum = { n: 0, genes: {} }; meanSums.set(c.speciesId, sum); }
+      sum.n++;
+      for (const k in c.genes) sum.genes[k] = (sum.genes[k] || 0) + c.genes[k];
+    }
+    state.stats.avgIntel = state.creatures.length ? totalIntel / state.creatures.length : 0;
+
+    let dominantId = 0, dominantN = 0, dominantGen = 0;
+    for (const [id, sp] of state.species) {
+      const alive = aliveBySpecies.get(id) || 0;
+      const wasAlive = sp.alive > 0;
+      sp.alive = alive;
+      if (alive > 0) {
+        const sum = meanSums.get(id);
+        if (sum) for (const k in sum.genes) sp.meanGenes[k] = sum.genes[k] / sum.n;
+        sp.extinct = false;
+        if (alive > dominantN) { dominantN = alive; dominantId = id; }
+      } else if (wasAlive || force) {
+        // اگر گونه‌ای از شروع فقط تعریف شده ولی دیگر نیست، انقراض رخ داده.
+        if (!sp.extinct && state.tick > 100) {
+          sp.extinct = true;
+          state.counters.extinctions++;
+          if (!state.counters.firstExtinction) {
+            state.counters.firstExtinction = true;
+            addEvent(`اولین انقراض رخ داد: ${sp.name}.`, '⚰️', true);
+          } else {
+            addEvent(`${sp.name} منقرض شد.`, '⚰️', true);
+          }
+        }
+      }
+    }
+    for (const c of state.creatures) dominantGen = Math.max(dominantGen, c.generation);
+    state.stats.dominantSpeciesId = dominantId;
+    state.stats.dominantGen = dominantGen;
+    state.stats.speciesCount = Array.from(state.species.values()).filter(s => s.alive > 0).length;
+  }
+
+  function updateGlobalStats() {
+    updateSpeciesStats(false);
+    state.stats.population = state.creatures.length;
+    // خطر اکوسیستم ترکیبی از قحطی، ترس، جمعیت، بیماری و خطر محیط است.
+    let avgHunger = 0, avgFear = 0;
+    for (const c of state.creatures) { avgHunger += c.hunger; avgFear += c.fear; }
+    if (state.creatures.length) { avgHunger /= state.creatures.length; avgFear /= state.creatures.length; }
+    const density = clamp(state.creatures.length / CFG.MAX_CREATURES);
+    state.stats.risk = clamp(state.stats.risk * .55 + avgHunger * .18 + avgFear * .12 + density * .1 + (state.stats.food < .12 ? .15 : 0));
+  }
+
+  function historyScan() {
+    const w = state.world;
+    let maxGodFood = 0, maxDeath = 0;
+    for (let i = 0; i < w.food.length; i += 3) {
+      if (w.godFoodMemory[i] > maxGodFood) maxGodFood = w.godFoodMemory[i];
+      if (w.deathMemory[i] > maxDeath) maxDeath = w.deathMemory[i];
+    }
+    if (!state.counters.firstSacred && maxGodFood > 1.2) {
+      state.counters.firstSacred = true;
+      addEvent('یک ناحیه برکت، حالت مقدس پیدا کرد؛ موجودات آن را به یاد می‌سپارند.', '⚡', true);
+    }
+    if (!state.counters.firstKillingField && maxDeath > 1.15) {
+      state.counters.firstKillingField = true;
+      addEvent('یک قتلگاه روی نقشه شکل گرفت؛ هوشمندها از آن دوری می‌کنند.', '🩸', true);
+    }
+    if (state.creatures.length > 0 && state.stats.avgIntel > .68 && state.rng.chance(.22)) {
+      addEvent('میانگین هوش بالا رفته؛ جهان پیچیده‌تر تصمیم می‌گیرد.', '🧠');
+    }
+    if (state.creatures.length < 10 && state.tick > 900 && state.rng.chance(.28)) {
+      addEvent('جمعیت به مرز فروپاشی رسیده؛ جهان نفسش را حبس کرده.', '⚠️', true);
+    }
+    if (state.creatures.length >= CFG.MAX_CREATURES - 6 && state.rng.chance(.18)) {
+      addEvent('انفجار جمعیت، قحطی و بیماری را نزدیک می‌کند.', '📈', true);
+    }
+  }
+
+  function simulationStep() {
+    state.tick++;
+    updateWorld();
+    updateCreatures();
+    if (state.tick % CFG.GROUP_EVERY_TICKS === 0) updateGroups();
+    if (state.tick % CFG.SPECIES_EVERY_TICKS === 0) updateSpeciesStats(false);
+    if (state.tick % CFG.HISTORY_SCAN_EVERY_TICKS === 0) historyScan();
+    if (state.tick % CFG.UI_EVERY_TICKS === 0) { updateGlobalStats(); updateUI(false); }
+
+    // دخالت نگه‌داشتنی زیر انگشت
+    if (state.input.down && state.activeTool !== 'inspect') {
+      const t = nowMs();
+      state.input.power = clamp((t - state.input.startT) / 1150, 0, 1.75);
+      if (t - state.input.lastApply > 84) {
+        applyTool(state.input.gx, state.input.gy, 0.55 + state.input.power * .95, true);
+        state.input.lastApply = t;
+      }
+    }
+  }
+
+  function applyTool(gx, gy, power = 1, continuous = false) {
+    const tool = state.activeTool;
+    if (tool === 'view' || tool === 'pause') return;
+    if (tool === 'inspect') { inspectAt(gx, gy); return; }
+    const x = clamp(gx | 0, 0, CFG.GW - 1), y = clamp(gy | 0, 0, CFG.GH - 1);
+    const w = state.world;
+    const radius = tool === 'create' ? 1.6 : (tool === 'rain' ? 6 + power * 5 : tool === 'fire' ? 3 + power * 4 : tool === 'curse' ? 4 + power * 4 : 4 + power * 3);
+    const r2 = radius * radius;
+    let affected = 0;
+    for (let yy = Math.max(0, Math.floor(y - radius)); yy <= Math.min(CFG.GH - 1, Math.ceil(y + radius)); yy++) {
+      for (let xx = Math.max(0, Math.floor(x - radius)); xx <= Math.min(CFG.GW - 1, Math.ceil(x + radius)); xx++) {
+        const d2v = dist2(x, y, xx, yy);
+        if (d2v > r2) continue;
+        const fall = 1 - Math.sqrt(d2v) / radius;
+        const i = idx(xx, yy);
+        affected++;
+        if (tool === 'food') {
+          w.food[i] = clamp(w.food[i] + fall * (.16 + power * .22), 0, 1.8);
+          w.fertility[i] = clamp(w.fertility[i] + fall * .012, 0, 1.25);
+          w.godFoodMemory[i] = clamp(w.godFoodMemory[i] + fall * (.15 + power * .22), 0, 2.5);
+          w.disease[i] = clamp(w.disease[i] + fall * .0025 * power, 0, 1.2);
+        } else if (tool === 'rain') {
+          w.water[i] = clamp(w.water[i] + fall * (.11 + power * .17), 0, 1.55);
+          w.rainMemory[i] = clamp(w.rainMemory[i] + fall * (.16 + power * .12), 0, 2.1);
+          w.godRainMemory[i] = clamp(w.godRainMemory[i] + fall * (.14 + power * .12), 0, 2.1);
+          w.fire[i] = clamp(w.fire[i] - fall * (.09 + power * .2), 0, 1.5);
+          w.disease[i] = clamp(w.disease[i] + fall * .006 * power, 0, 1.2);
+        } else if (tool === 'fire') {
+          w.fire[i] = clamp(w.fire[i] + fall * (.18 + power * .25), 0, 1.75);
+          w.food[i] = clamp(w.food[i] - fall * (.06 + power * .08), 0, 1.8);
+          w.danger[i] = clamp(w.danger[i] + fall * (.08 + power * .12), 0, 1.6);
+          w.fireMemory[i] = clamp(w.fireMemory[i] + fall * (.14 + power * .18), 0, 2.2);
+          w.godWrathMemory[i] = clamp(w.godWrathMemory[i] + fall * (.16 + power * .18), 0, 2.5);
+        } else if (tool === 'curse') {
+          w.pollution[i] = clamp(w.pollution[i] + fall * (.09 + power * .14), 0, 1.5);
+          w.disease[i] = clamp(w.disease[i] + fall * (.07 + power * .12), 0, 1.3);
+          w.danger[i] = clamp(w.danger[i] + fall * (.06 + power * .1), 0, 1.6);
+          w.godWrathMemory[i] = clamp(w.godWrathMemory[i] + fall * (.19 + power * .16), 0, 2.5);
+          w.deathMemory[i] = clamp(w.deathMemory[i] + fall * .025, 0, 2.0);
+        }
+      }
+    }
+
+    if (tool === 'create') {
+      const n = continuous ? 1 : Math.max(1, Math.round(power));
+      for (let k = 0; k < n; k++) {
+        const base = state.creatures.length ? state.rng.pick(state.creatures).genes : defaultGenes();
+        const genes = mutateGenes(base, null, .09);
+        const c = createCreature(x + state.rng.range(-1, 1), y + state.rng.range(-1, 1), { genes, generation: 1, age: 0, energy: .7 });
+        if (c) {
+          const i = idx(x, y);
+          w.godFoodMemory[i] = clamp(w.godFoodMemory[i] + .08);
+          w.godWrathMemory[i] = clamp(w.godWrathMemory[i] + .025);
+        }
+      }
+      if (!continuous) addEvent('دست خدا موجود تازه‌ای خلق کرد.', '🧬');
+    } else if (!continuous) {
+      const label = tool === 'food' ? 'برکت غذا روی زمین نشست.' : tool === 'rain' ? 'باران الهی فرود آمد.' : tool === 'fire' ? 'آتش حافظه جهان را سوزاند.' : 'نفرین در خاک نفوذ کرد.';
+      const icon = tool === 'food' ? '🌱' : tool === 'rain' ? '🌧️' : tool === 'fire' ? '🔥' : '☠️';
+      addEvent(label, icon);
+    }
+    if (affected && navigator.vibrate && !continuous) navigator.vibrate(tool === 'fire' || tool === 'curse' ? 18 : 8);
+  }
+
+  function inspectAt(gx, gy) {
+    const x = clamp(gx, 0, CFG.GW - 1), y = clamp(gy, 0, CFG.GH - 1);
+    const near = nearestCreature({ x, y, id: -1, health: 1 }, () => true, 5.5);
+    const w = state.world;
+    const i = idx(x | 0, y | 0);
+    if (near) {
+      const c = near.c;
+      const sp = state.species.get(c.speciesId);
+      els.inspect.innerHTML = `
+        <b>${sp ? sp.name : 'موجود'} — نسل ${fmt(c.generation)}</b><br>
+        <span class="muted">هوش ${pct(c.genes.intelligence)} · حافظه ${pct(c.genes.memory)} · ترس ${pct(c.fear)} · انرژی ${pct(c.energy)}</span><br>
+        حالت: ${stateLabel(c.state)} · گرسنگی ${pct(c.hunger)} · تشنگی ${pct(c.thirst)}
+      `;
+    } else {
+      els.inspect.innerHTML = `
+        <b>خاک جهان</b><br>
+        <span class="muted">غذا ${pct(w.food[i])} · آب ${pct(w.water[i])} · خطر ${pct(w.danger[i])} · بیماری ${pct(w.disease[i])}</span><br>
+        حافظه مرگ ${pct(w.deathMemory[i] / 1.5)} · فشار خدا ${pct((w.godFoodMemory[i] + w.godWrathMemory[i]) / 2.5)}
+      `;
+    }
+    els.inspect.classList.add('show');
+    clearTimeout(inspectAt._t);
+    inspectAt._t = setTimeout(() => els.inspect.classList.remove('show'), 5200);
+  }
+
+  function stateLabel(s) {
+    return ({
+      wander: 'سرگردان', explore: 'اکتشاف', food: 'دنبال غذا', water: 'دنبال آب', flee: 'فرار', hunt: 'شکار', mate: 'تولیدمثل', follow: 'دنبال رهبر', rest: 'استراحت', 'god-seek': 'جذب برکت', 'god-avoid': 'گریز از خدا'
+    })[s] || s;
+  }
+
+  function updateUI(force) {
+    els.statPop.textContent = fmt(state.stats.population);
+    els.statSpecies.textContent = fmt(state.stats.speciesCount);
+    els.statGen.textContent = fmt(state.stats.dominantGen);
+    els.statRisk.textContent = pct(state.stats.risk);
+    const age = state.tick - state.toast.tick;
+    els.toast.style.opacity = age < 180 || force ? '.98' : '.68';
+    if (age > 420) {
+      const dom = state.stats.dominantSpeciesId ? speciesName(state.stats.dominantSpeciesId) : 'هیچ‌کس';
+      els.toast.firstElementChild.textContent = `غالب: ${dom} · هوش میانگین ${pct(state.stats.avgIntel)}`;
+      els.toast.lastElementChild.textContent = `روز ${fmt(Math.max(1, state.tick / 30))}`;
+    }
+  }
+
+  function resizeCanvas(force = false) {
+    const rect = els.canvas.getBoundingClientRect();
+    const cssW = Math.max(1, Math.floor(rect.width));
+    const cssH = Math.max(1, Math.floor(rect.height));
+    let targetDpr = state.quality === 'sharp' ? CFG.DPR_SHARP : state.quality === 'light' ? CFG.DPR_LIGHT : CFG.DPR_BALANCED;
+    const dpr = Math.min(window.devicePixelRatio || 1, targetDpr);
+    if (!force && cssW === state.render.cssW && cssH === state.render.cssH && Math.abs(dpr - state.render.dpr) < .01) return;
+    state.render.cssW = cssW;
+    state.render.cssH = cssH;
+    state.render.dpr = dpr;
+    els.canvas.width = Math.floor(cssW * dpr);
+    els.canvas.height = Math.floor(cssH * dpr);
+    state.render.ctx = els.canvas.getContext('2d', { alpha: false, desynchronized: true });
+    state.render.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    state.render.off = document.createElement('canvas');
+    state.render.off.width = CFG.GW;
+    state.render.off.height = CFG.GH;
+    state.render.offCtx = state.render.off.getContext('2d', { alpha: false });
+    state.render.img = state.render.offCtx.createImageData(CFG.GW, CFG.GH);
+  }
+
+  function render() {
+    resizeCanvas(false);
+    const ctx = state.render.ctx;
+    if (!ctx || !state.world) return;
+    const W = state.render.cssW, H = state.render.cssH;
+    drawWorldPixels();
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(state.render.off, 0, 0, W, H);
+    ctx.imageSmoothingEnabled = true;
+
+    drawGroups(ctx, W, H);
+    drawCreatures(ctx, W, H);
+    drawOverlay(ctx, W, H);
+  }
+
+  function setPixel(data, p, r, g, b) {
+    data[p] = r; data[p+1] = g; data[p+2] = b; data[p+3] = 255;
+  }
+
+  function drawWorldPixels() {
+    const w = state.world;
+    const img = state.render.img;
+    const data = img.data;
+    const mode = VIEW_MODES[state.viewIndex].key;
+    for (let y = 0; y < CFG.GH; y++) {
+      for (let x = 0; x < CFG.GW; x++) {
+        const i = idx(x, y), p = i * 4;
+        const food = clamp(w.food[i]);
+        const water = clamp(w.water[i]);
+        const fert = clamp(w.fertility[i]);
+        const fire = clamp(w.fire[i]);
+        const danger = clamp(w.danger[i] + w.disease[i] * .6 + w.pollution[i] * .25);
+        const death = clamp(w.deathMemory[i] * .7 + w.blood[i] * .5);
+        let r, g, b;
+        if (mode === 'food') {
+          r = 8 + food * 35 + fert * 18; g = 30 + food * 200 + fert * 55; b = 16 + water * 45;
+        } else if (mode === 'water') {
+          r = 5 + danger * 50; g = 20 + water * 120; b = 38 + water * 210;
+        } else if (mode === 'danger') {
+          r = 22 + danger * 230 + fire * 170; g = 14 + death * 50; b = 24 + (1 - danger) * 22;
+        } else if (mode === 'god') {
+          const bless = clamp(w.godFoodMemory[i] + w.godRainMemory[i] * .55);
+          const wrath = clamp(w.godWrathMemory[i]);
+          r = 20 + bless * 85 + wrath * 210; g = 18 + bless * 135; b = 34 + bless * 205 + wrath * 52;
+        } else if (mode === 'death') {
+          r = 12 + death * 230; g = 10 + w.corpse[i] * 70; b = 16 + w.pollution[i] * 75;
+        } else if (mode === 'territory') {
+          const tid = w.territory[i];
+          if (tid) {
+            const gr = state.groups.get(tid);
+            const sp = gr && state.species.get(gr.speciesId);
+            const col = hexToRgb(sp ? sp.color : '#ffffff');
+            r = col.r * .55; g = col.g * .55; b = col.b * .55;
+          } else {
+            r = 8 + fert * 28; g = 14 + food * 50; b = 24 + water * 45;
+          }
+        } else if (mode === 'intelligence') {
+          r = 9 + water * 20; g = 10 + food * 35; b = 24 + fert * 36;
+        } else {
+          r = 8 + fert * 18 + death * 75 + fire * 220 + danger * 40;
+          g = 18 + fert * 50 + food * 105 + water * 35 - fire * 22 - danger * 16;
+          b = 26 + water * 115 + fert * 16 + w.rainMemory[i] * 35 - fire * 18;
+        }
+        if (fire > .01 && mode !== 'water') {
+          r = Math.max(r, 120 + fire * 135);
+          g = Math.max(g, 28 + fire * 96);
+          b = Math.min(b, 45 + fire * 35);
+        }
+        setPixel(data, p, clamp(r, 0, 255), clamp(g, 0, 255), clamp(b, 0, 255));
+      }
+    }
+    state.render.offCtx.putImageData(img, 0, 0);
+  }
+
+  function drawGroups(ctx, W, H) {
+    if (!state.groups.size) return;
+    ctx.save();
+    for (const gr of state.groups.values()) {
+      const sp = state.species.get(gr.speciesId);
+      const color = sp ? sp.color : '#ffffff';
+      const x = gr.x / CFG.GW * W, y = gr.y / CFG.GH * H;
+      const r = Math.max(16, gr.radius / CFG.GW * W);
+      ctx.globalAlpha = .22;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
+      ctx.globalAlpha = .08;
+      ctx.fillStyle = color;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawCreatures(ctx, W, H) {
+    const mode = VIEW_MODES[state.viewIndex].key;
+    ctx.save();
+    for (const c of state.creatures) {
+      const x = c.x / CFG.GW * W, y = c.y / CFG.GH * H;
+      const sp = state.species.get(c.speciesId);
+      let color = sp ? sp.color : '#e2e8f0';
+      if (mode === 'intelligence') {
+        const intel = c.genes.intelligence;
+        const rr = Math.round(50 + intel * 160);
+        const gg = Math.round(60 + c.genes.memory * 95);
+        const bb = Math.round(80 + intel * 175);
+        color = `rgb(${rr},${gg},${bb})`;
+      }
+      const baseR = 3.4 + c.genes.size * 4.7;
+      const r = Math.max(3.5, baseR * Math.min(1.08, W / 390));
+      ctx.globalAlpha = clamp(.48 + c.health * .52, .35, 1);
+      ctx.fillStyle = color;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+
+      // جهت حرکت مثل دم کوچک
+      const vlen = Math.hypot(c.vx, c.vy);
+      if (vlen > .001) {
+        ctx.globalAlpha = .45;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = Math.max(1, r * .35);
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x - c.vx / vlen * r * 1.7, y - c.vy / vlen * r * 1.7);
+        ctx.stroke();
+      }
+
+      // حلقه هوش بالا
+      if (c.genes.intelligence > .66) {
+        ctx.globalAlpha = .72;
+        ctx.strokeStyle = 'rgba(255,255,255,.82)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(x, y, r + 2.2, 0, Math.PI * 2); ctx.stroke();
+      }
+      // رهبر
+      const gr = c.groupId ? state.groups.get(c.groupId) : null;
+      if (gr && gr.leaderId === c.id) {
+        ctx.globalAlpha = .9;
+        ctx.fillStyle = '#fff3b0';
+        ctx.font = `${Math.round(13 + r * .6)}px system-ui`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('♛', x, y - r - 8);
+      }
+      // ترس/خطر
+      if (c.fear > .62) {
+        ctx.globalAlpha = clamp(c.fear * .35, .2, .55);
+        ctx.strokeStyle = '#ffdf7e';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(x, y, r + 4 + Math.sin(state.tick * .2 + c.id) * 1.5, 0, Math.PI * 2); ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawOverlay(ctx, W, H) {
+    if (!state.input.down) return;
+    const { x, y, power } = state.input;
+    ctx.save();
+    ctx.globalAlpha = .72;
+    ctx.strokeStyle = state.activeTool === 'fire' || state.activeTool === 'curse' ? '#ff8a8a' : '#d6ccff';
+    ctx.lineWidth = 2;
+    const radius = 18 + power * 42;
+    ctx.beginPath(); ctx.arc(x, y, radius, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  }
+
+  function hexToRgb(hex) {
+    const h = hex.replace('#', '');
+    const v = parseInt(h.length === 3 ? h.split('').map(x => x + x).join('') : h, 16);
+    return { r: (v >> 16) & 255, g: (v >> 8) & 255, b: v & 255 };
+  }
+
+  function canvasToGrid(clientX, clientY) {
+    const rect = els.canvas.getBoundingClientRect();
+    const x = clamp(clientX - rect.left, 0, rect.width);
+    const y = clamp(clientY - rect.top, 0, rect.height);
+    return {
+      x, y,
+      gx: clamp((x / rect.width) * CFG.GW, 0, CFG.GW - 1),
+      gy: clamp((y / rect.height) * CFG.GH, 0, CFG.GH - 1)
+    };
+  }
+
+  function setActiveTool(tool) {
+    if (tool === 'view') { cycleView(); return; }
+    if (tool === 'pause') { togglePause(); return; }
+    state.activeTool = tool;
+    $$('.tool[data-tool]').forEach(btn => btn.classList.toggle('active', btn.dataset.tool === tool));
+    els.inspect.classList.remove('show');
+  }
+
+  function cycleView() {
+    state.viewIndex = (state.viewIndex + 1) % VIEW_MODES.length;
+    const v = VIEW_MODES[state.viewIndex];
+    els.viewBtn.querySelector('.emoji').textContent = v.emoji;
+    els.viewBtn.querySelector('.label').textContent = v.label;
+    addEvent(`نمای دید: ${v.label}`, v.emoji);
+  }
+
+  function togglePause() {
+    state.paused = !state.paused;
+    els.pauseBtn.querySelector('.emoji').textContent = state.paused ? '▶️' : '⏸';
+    els.pauseBtn.querySelector('.label').textContent = state.paused ? 'ادامه' : 'توقف';
+    addEvent(state.paused ? 'زمان جهان متوقف شد.' : 'زمان دوباره جریان گرفت.', state.paused ? '⏸' : '▶️');
+  }
+
+  function cycleSpeed() {
+    state.speedIndex = (state.speedIndex + 1) % state.speeds.length;
+    els.speedBtn.textContent = `سرعت: ${state.speeds[state.speedIndex].toLocaleString('fa-IR')}×`;
+  }
+
+  function showDrawer(type) {
+    els.drawer.classList.add('show');
+    els.drawer.setAttribute('aria-hidden', 'false');
+    if (type === 'settings') {
+      els.drawerTitle.textContent = 'تنظیمات جهانک';
+      renderSettings();
+    } else {
+      els.drawerTitle.textContent = 'تاریخ جهان';
+      renderEvents();
+    }
+  }
+
+  function hideDrawer() {
+    els.drawer.classList.remove('show');
+    els.drawer.setAttribute('aria-hidden', 'true');
+  }
+
+  function renderEvents() {
+    if (!state.events.length) {
+      els.drawerBody.innerHTML = '<div class="event">هنوز تاریخ مهمی ثبت نشده.</div>';
+      return;
+    }
+    els.drawerBody.innerHTML = state.events.map(e => `
+      <div class="event">${e.icon} ${escapeHtml(e.text)}<small>روز ${fmt(Math.max(1, e.tick / 30))}</small></div>
+    `).join('');
+  }
+
+  function renderSettings() {
+    const qualities = [
+      ['light', 'سبک'], ['balanced', 'متعادل'], ['sharp', 'شارپ']
+    ];
+    els.drawerBody.innerHTML = `
+      <div class="settings-grid">
+        <div class="setting-card">
+          <b>کیفیت Canvas</b>
+          <div class="setting-row">
+            ${qualities.map(([key, label]) => `<button class="chip ${state.quality === key ? 'active' : ''}" data-quality="${key}" type="button">${label}</button>`).join('')}
+          </div>
+        </div>
+        <div class="setting-card">
+          <b>نمایش و لمس</b>
+          <div class="setting-row">
+            <button class="chip active" type="button">فونت خیلی درشت</button>
+            <button class="chip active" type="button">Safe Area روشن</button>
+            <button class="chip active" type="button">لمس شستی</button>
+          </div>
+        </div>
+        <div class="setting-card">
+          <b>داده‌های جهان</b>
+          <div class="setting-row">
+            <button id="saveBtn" class="chip" type="button">ذخیره</button>
+            <button id="loadBtn" class="chip" type="button">بارگذاری</button>
+            <button id="hardResetBtn" class="chip confirm-reset" type="button">ریست کامل</button>
+          </div>
+        </div>
+        <div class="event">🧠 قانون هوش: موجود باهوش‌تر بهتر پیش‌بینی می‌کند، اما انرژی بیشتری می‌سوزاند.</div>
+        <div class="event">⚡ دخالت خدا در خاک می‌ماند؛ نسل‌ها آن را یاد می‌گیرند.</div>
+      </div>
+    `;
+    $$('.chip[data-quality]', els.drawerBody).forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.quality = btn.dataset.quality;
+        resizeCanvas(true);
+        renderSettings();
+      });
+    });
+    $('#saveBtn', els.drawerBody)?.addEventListener('click', saveGame);
+    $('#loadBtn', els.drawerBody)?.addEventListener('click', loadGame);
+    $('#hardResetBtn', els.drawerBody)?.addEventListener('click', () => { hideDrawer(); resetState(); });
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+  }
+
+  function saveGame() {
+    try {
+      const pack = {
+        version: 1,
+        seed: state.seed,
+        tick: state.tick,
+        nextCreatureId: state.nextCreatureId,
+        nextSpeciesId: state.nextSpeciesId,
+        nextGroupId: state.nextGroupId,
+        speedIndex: state.speedIndex,
+        quality: state.quality,
+        creatures: state.creatures.map(c => ({
+          id: c.id, x: c.x, y: c.y, vx: c.vx, vy: c.vy, speciesId: c.speciesId, groupId: c.groupId,
+          parentA: c.parentA, parentB: c.parentB, generation: c.generation, age: c.age, health: c.health,
+          energy: c.energy, hunger: c.hunger, thirst: c.thirst, fear: c.fear, genes: c.genes, stats: c.stats
+        })),
+        species: Array.from(state.species.values()),
+        events: state.events.slice(0, 50),
+        counters: state.counters,
+        // فقط لایه‌های حافظه/محیط مهم ذخیره می‌شوند؛ برای localStorage فشرده‌تر.
+        layers: packLayers(state.world)
+      };
+      localStorage.setItem('jahank-save-v1', JSON.stringify(pack));
+      addEvent('جهان ذخیره شد.', '💾');
+      renderEvents();
+    } catch (err) {
+      addEvent('ذخیره جا نشد؛ حافظه مرورگر محدود است.', '⚠️', true);
+    }
+  }
+
+  function loadGame() {
+    try {
+      const raw = localStorage.getItem('jahank-save-v1');
+      if (!raw) { addEvent('ذخیره‌ای پیدا نشد.', '⚠️'); return; }
+      const pack = JSON.parse(raw);
+      state.seed = pack.seed >>> 0;
+      state.rng = new RNG(state.seed ^ pack.tick);
+      state.tick = pack.tick || 0;
+      state.nextCreatureId = pack.nextCreatureId || 1;
+      state.nextSpeciesId = pack.nextSpeciesId || 1;
+      state.nextGroupId = pack.nextGroupId || 1;
+      state.speedIndex = pack.speedIndex || 0;
+      state.quality = pack.quality || 'balanced';
+      state.world = makeWorld();
+      unpackLayers(state.world, pack.layers);
+      state.species = new Map((pack.species || []).map(s => [s.id, s]));
+      state.creatures = (pack.creatures || []).map(c => ({
+        ...c,
+        pain: 0,
+        fatigue: 0,
+        matingUrge: .2,
+        state: 'wander',
+        memory: { food: null, water: null, danger: null, god: null, safe: null, lastAttackBy: 0 },
+        cooldown: { reproduce: state.rng.int(40, 240), decision: 0, attack: 0 },
+        relations: []
+      }));
+      state.events = pack.events || [];
+      state.counters = pack.counters || state.counters;
+      updateGlobalStats();
+      updateUI(true);
+      resizeCanvas(true);
+      els.speedBtn.textContent = `سرعت: ${state.speeds[state.speedIndex].toLocaleString('fa-IR')}×`;
+      addEvent('جهان ذخیره‌شده برگشت.', '📦');
+      hideDrawer();
+    } catch (err) {
+      addEvent('بارگذاری خراب شد؛ ذخیره ناسازگار است.', '⚠️', true);
+    }
+  }
+
+  function packLayers(w) {
+    const names = ['food','water','fertility','danger','pollution','disease','blood','corpse','fire','ash','deathMemory','rainMemory','fireMemory','godFoodMemory','godRainMemory','godWrathMemory'];
+    const out = {};
+    for (const name of names) {
+      // 0..255 quantization برای کم کردن حجم
+      const arr = w[name];
+      const s = new Uint8Array(arr.length);
+      for (let i = 0; i < arr.length; i++) s[i] = Math.max(0, Math.min(255, Math.round(arr[i] * 150)));
+      // تبدیل chunked به رشته Base64
+      let bin = '';
+      const chunk = 4096;
+      for (let i = 0; i < s.length; i += chunk) bin += String.fromCharCode(...s.subarray(i, i + chunk));
+      out[name] = btoa(bin);
+    }
+    return out;
+  }
+
+  function unpackLayers(w, layers) {
+    if (!layers) return;
+    for (const name in layers) {
+      if (!w[name]) continue;
+      const bin = atob(layers[name]);
+      const arr = w[name];
+      const len = Math.min(bin.length, arr.length);
+      for (let i = 0; i < len; i++) arr[i] = bin.charCodeAt(i) / 150;
+    }
+  }
+
+  function setAppHeight() {
+    document.documentElement.style.setProperty('--app-height', `${window.innerHeight}px`);
+  }
+
+  function initEvents() {
+    $$('.tool[data-tool]').forEach(btn => {
+      btn.addEventListener('click', () => setActiveTool(btn.dataset.tool));
+    });
+    els.speedBtn.addEventListener('click', cycleSpeed);
+    els.logBtn.addEventListener('click', () => { renderEvents(); showDrawer('log'); });
+    els.settingsBtn.addEventListener('click', () => showDrawer('settings'));
+    els.closeDrawer.addEventListener('click', hideDrawer);
+    els.drawer.addEventListener('click', e => { if (e.target === els.drawer) hideDrawer(); });
+
+    els.seedBtn.addEventListener('click', () => {
+      const t = nowMs();
+      if (state.resetArmedUntil > t) {
+        resetState();
+        state.resetArmedUntil = 0;
+        els.seedBtn.textContent = 'جهان تازه';
+      } else {
+        state.resetArmedUntil = t + 2500;
+        els.seedBtn.textContent = 'تأیید ریست؟';
+        setTimeout(() => { if (state.resetArmedUntil && state.resetArmedUntil < nowMs()) { state.resetArmedUntil = 0; els.seedBtn.textContent = 'جهان تازه'; } }, 2700);
+      }
+    });
+
+    els.canvas.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      els.canvas.setPointerCapture?.(e.pointerId);
+      const p = canvasToGrid(e.clientX, e.clientY);
+      Object.assign(state.input, { down: true, pointerId: e.pointerId, startT: nowMs(), lastApply: 0, x: p.x, y: p.y, gx: p.gx, gy: p.gy, power: 0, moved: false });
+      showPowerRing(e.clientX, e.clientY, 1);
+      applyTool(p.gx, p.gy, 1, false);
+    }, { passive: false });
+
+    els.canvas.addEventListener('pointermove', e => {
+      if (!state.input.down || state.input.pointerId !== e.pointerId) return;
+      e.preventDefault();
+      const p = canvasToGrid(e.clientX, e.clientY);
+      const movedPx = Math.hypot(p.x - state.input.x, p.y - state.input.y);
+      if (movedPx > 3) state.input.moved = true;
+      Object.assign(state.input, { x: p.x, y: p.y, gx: p.gx, gy: p.gy });
+      const scale = 1 + state.input.power * 2.2;
+      showPowerRing(e.clientX, e.clientY, scale);
+      if (state.input.moved && ['food','rain','fire','curse'].includes(state.activeTool)) {
+        const t = nowMs();
+        if (t - state.input.lastApply > 70) {
+          applyTool(p.gx, p.gy, 0.75 + state.input.power, true);
+          state.input.lastApply = t;
+        }
+      }
+    }, { passive: false });
+
+    function endPointer(e) {
+      if (!state.input.down || state.input.pointerId !== e.pointerId) return;
+      e.preventDefault();
+      const p = canvasToGrid(e.clientX, e.clientY);
+      if (state.input.power > .55 && !state.input.moved) applyTool(p.gx, p.gy, 1 + state.input.power * 1.25, false);
+      state.input.down = false;
+      state.input.pointerId = null;
+      hidePowerRing();
+    }
+    els.canvas.addEventListener('pointerup', endPointer, { passive: false });
+    els.canvas.addEventListener('pointercancel', endPointer, { passive: false });
+
+    window.addEventListener('resize', () => { setAppHeight(); resizeCanvas(true); }, { passive: true });
+    window.addEventListener('orientationchange', () => setTimeout(() => { setAppHeight(); resizeCanvas(true); }, 180), { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      state.hiddenPause = document.hidden;
+      if (document.hidden) saveGameSoft();
+    });
+
+    // جلوگیری از ژست‌های مزاحم موبایل تا حد ممکن
+    document.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });
+    document.addEventListener('touchmove', e => {
+      if (!els.drawer.classList.contains('show')) e.preventDefault();
+    }, { passive: false });
+  }
+
+  function showPowerRing(clientX, clientY, scale = 1) {
+    const r = els.powerRing;
+    r.classList.add('show');
+    r.style.left = `${clientX}px`;
+    r.style.top = `${clientY}px`;
+    r.style.transform = `translate(-50%, -50%) scale(${scale})`;
+  }
+  function hidePowerRing() { els.powerRing.classList.remove('show'); }
+
+  function saveGameSoft() {
+    // ذخیره کامل گاهی سنگین است؛ هنگام hidden شدن تلاش نرم می‌کنیم.
+    try {
+      const tiny = { seed: state.seed, tick: state.tick, births: state.counters.births, deaths: state.counters.deaths };
+      localStorage.setItem('jahank-soft-v1', JSON.stringify(tiny));
+    } catch (_) {}
+  }
+
+  function loop(t) {
+    if (!state.lastFrame) state.lastFrame = t;
+    let dt = Math.min(0.08, (t - state.lastFrame) / 1000);
+    state.lastFrame = t;
+    const speed = state.speeds[state.speedIndex];
+
+    if (!state.paused && !state.hiddenPause) {
+      state.accumulator += dt * speed;
+      let steps = 0;
+      while (state.accumulator >= CFG.FIXED_DT && steps < CFG.MAX_STEPS_PER_FRAME) {
+        simulationStep();
+        state.accumulator -= CFG.FIXED_DT;
+        steps++;
+      }
+      if (steps >= CFG.MAX_STEPS_PER_FRAME) state.accumulator = 0;
+    }
+    render();
+    requestAnimationFrame(loop);
+  }
+
+  // شروع
+  setAppHeight();
+  initEvents();
+  resetState(state.seed);
+  resizeCanvas(true);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
